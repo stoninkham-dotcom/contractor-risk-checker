@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ContractorShield — Contractor Misclassification Risk Checker (US, UK & EU)</title>
+  <meta name="description" content="Instant contractor misclassification risk audit for US ABC test, UK IR35, and EU worker rules. Calculate risk scores, spot red flags, and generate compliance reports." />
+  <meta name="keywords" content="contractor misclassification risk checker, US ABC test, UK IR35 checker, EU contractor compliance, independent contractor audit, worker classification tool" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://contractorshield.example.com/" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="ContractorShield — Contractor Misclassification Risk Checker" />
+  <meta property="og:description" content="Check worker misclassification risk across US, UK, and EU rules in under 2 minutes with actionable compliance packs." />
+  <meta property="og:url" content="https://contractorshield.example.com/" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "ContractorShield — Contractor Misclassification Risk Checker",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Web",
+    "description": "Interactive contractor misclassification risk assessment tool covering US ABC-test standards, UK IR35 off-payroll working rules, and EU worker classification factors.",
+    "offers": [
+      { "@type": "Offer", "name": "Basic Audit", "price": "19", "priceCurrency": "USD" },
+      { "@type": "Offer", "name": "Pro Compliance Pack", "price": "39", "priceCurrency": "USD" },
+      { "@type": "Offer", "name": "Team / Agency Pack", "price": "79", "priceCurrency": "USD" }
+    ]
+  }
+  </script>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: { 50: '#eef2ff', 100: '#e0e7ff', 500: '#4f46e5', 600: '#4338ca', 700: '#3730a3', 900: '#1e1b4b' }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #ffffff !important; color: #0f172a !important; }
+      .print-shadow-none { box-shadow: none !important; border: 1px solid #cbd5e1 !important; }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 antialiased selection:bg-indigo-600 selection:text-white">
+
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200 no-print">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <a href="#top" class="flex items-center gap-2.5 font-bold text-lg tracking-tight text-slate-900">
+        <span class="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-indigo-600 text-white text-sm font-extrabold">CS</span>
+        <span>Contractor<span class="text-indigo-600">Shield</span></span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-600">
+        <a href="#how-it-works" class="hover:text-indigo-600 transition">How It Works</a>
+        <a href="#audit-tool" class="hover:text-indigo-600 transition">Risk Checker</a>
+        <a href="#pricing" class="hover:text-indigo-600 transition">Pricing</a>
+        <a href="#faq" class="hover:text-indigo-600 transition">FAQ</a>
+      </nav>
+
+      <div class="flex items-center gap-2.5">
+        <span id="sessionBadge" class="hidden sm:inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
+          Checks Used: <span id="checksCountLabel" class="ml-1">0</span>
+        </span>
+        <a href="#audit-tool" class="inline-flex items-center justify-center px-4 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold transition shadow-sm">
+          Run Free Check
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <section id="top" class="relative overflow-hidden bg-gradient-to-b from-indigo-950 via-slate-900 to-slate-50 pt-14 pb-20 sm:pt-20 sm:pb-24">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="max-w-3xl mx-auto text-center">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-indigo-500/15 border border-indigo-400/30 text-indigo-200 text-xs sm:text-sm font-medium mb-6">
+          <span>US ABC-Test</span>
+          <span>•</span>
+          <span>UK IR35 Rules</span>
+          <span>•</span>
+          <span>EU Worker Standards</span>
+        </div>
+
+        <h1 class="text-3xl sm:text-5xl font-extrabold text-white tracking-tight leading-tight">
+          Stop Contractor Misclassification Fines Before They Happen
+        </h1>
+
+        <p class="mt-5 text-base sm:text-lg text-slate-300 leading-relaxed">
+          Evaluate whether your independent contractor or freelancer relationship looks like disguised employment across US, UK, and EU rules—and generate a structured compliance report in minutes.
+        </p>
+
+        <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3.5 no-print">
+          <a href="#audit-tool" class="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-indigo-500 hover:bg-indigo-400 text-white font-semibold text-sm sm:text-base shadow-lg shadow-indigo-950/50 transition">
+            Start Free Risk Check
+          </a>
+          <a href="#pricing" class="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-white/10 hover:bg-white/15 text-white border border-white/20 font-semibold text-sm sm:text-base transition">
+            View Compliance Packs ($19+)
+          </a>
+        </div>
+
+        <div class="mt-10 grid grid-cols-1 sm:grid-cols-3 gap-4 text-left">
+          <div class="rounded-xl bg-white/10 backdrop-blur border border-white/15 p-4 text-white">
+            <div class="text-sm font-bold text-indigo-300">Instant Risk Score</div>
+            <p class="mt-1 text-xs text-slate-200">Scores 8 behavioral, financial, and contract signals in real time.</p>
+          </div>
+          <div class="rounded-xl bg-white/10 backdrop-blur border border-white/15 p-4 text-white">
+            <div class="text-sm font-bold text-indigo-300">Multi-Region Logic</div>
+            <p class="mt-1 text-xs text-slate-200">Adapts weighting for US ABC/common-law, UK IR35, and EU factors.</p>
+          </div>
+          <div class="rounded-xl bg-white/10 backdrop-blur border border-white/15 p-4 text-white">
+            <div class="text-sm font-bold text-indigo-300">Audit & Clause Packs</div>
+            <p class="mt-1 text-xs text-slate-200">Printable audit reports, contract clause templates, and team workflows.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="how-it-works" class="py-16 sm:py-20 max-w-6xl mx-auto px-4 sm:px-6 no-print">
+    <div class="text-center max-w-2xl mx-auto mb-12">
+      <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">How It Works</span>
+      <h2 class="mt-2 text-2xl sm:text-3xl font-extrabold text-slate-900">Three Simple Steps to Audit Your Engagement</h2>
+      <p class="mt-3 text-sm sm:text-base text-slate-600">Built for founders, hiring managers, operations leads, and independent contractors who want clarity fast.</p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+        <div class="w-10 h-10 rounded-full bg-indigo-100 text-indigo-700 font-bold flex items-center justify-center mb-4">1</div>
+        <h3 class="text-lg font-bold text-slate-900">Select Region & Answer 8 Questions</h3>
+        <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+          Pick the primary jurisdiction (US, UK, or EU) and answer straightforward questions about control, exclusivity, hours, tools, and payment structure.
+        </p>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+        <div class="w-10 h-10 rounded-full bg-indigo-100 text-indigo-700 font-bold flex items-center justify-center mb-4">2</div>
+        <h3 class="text-lg font-bold text-slate-900">Review Live Risk Score & Red Flags</h3>
+        <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+          Immediately see your percentage risk score, risk tier (Low, Moderate, or High), and which specific working habits trigger scrutiny.
+        </p>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+        <div class="w-10 h-10 rounded-full bg-indigo-100 text-indigo-700 font-bold flex items-center justify-center mb-4">3</div>
+        <h3 class="text-lg font-bold text-slate-900">Unlock Report, Clauses & Team Checks</h3>
+        <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+          Upgrade to a Basic Audit ($19), Pro Compliance Pack ($39) with contract clauses, or Team / Agency Pack ($79) for multi-contractor reviews.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section id="audit-tool" class="py-12 sm:py-16 max-w-6xl mx-auto px-4 sm:px-6">
+    <div class="bg-white rounded-3xl border border-slate-200 shadow-xl overflow-hidden print-shadow-none">
+      <div class="bg-slate-900 text-white px-6 py-6 sm:px-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 no-print">
+        <div>
+          <h2 class="text-xl sm:text-2xl font-bold">Contractor Misclassification Risk Checker</h2>
+          <p class="text-sm text-slate-300 mt-1">Complete the assessment below to generate your live risk evaluation.</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button type="button" id="presetHighRiskBtn" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition">
+            Load High-Risk Sample
+          </button>
+          <button type="button" id="resetFormBtn" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition">
+            Reset
+          </button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12">
+        <form id="auditForm" class="lg:col-span-7 p-6 sm:p-8 space-y-6 border-b lg:border-b-0 lg:border-r border-slate-200 no-print">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="roleTitle" class="block text-sm font-semibold text-slate-800 mb-1.5">
+                Contractor Role / Engagement Name
+              </label>
+              <input id="roleTitle" type="text" value="Senior Frontend / Ops Contractor" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            </div>
+
+            <div>
+              <label for="jurisdiction" class="block text-sm font-semibold text-slate-800 mb-1.5">
+                Primary Jurisdiction / Standard
+              </label>
+              <select id="jurisdiction" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                <option value="US">United States (ABC Test & Common Law)</option>
+                <option value="UK">United Kingdom (IR35 Off-Payroll)</option>
+                <option value="EU">European Union (Worker Status & Control)</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="questionsContainer" class="space-y-4"></div>
+
+          <div class="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+            <p class="text-xs text-slate-500">
+              Tip: Toggle options to see real-time risk score updates. Click "Calculate & Save Audit" to record a check.
+            </p>
+            <button type="submit" id="calculateBtn" class="px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm shadow-sm transition shrink-0">
+              Calculate & Save Audit
+            </button>
+          </div>
+        </form>
+
+        <div id="resultsPanel" class="lg:col-span-5 p-6 sm:p-8 bg-slate-50/70 flex flex-col justify-between space-y-6">
+          <div class="space-y-5">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Assessment Summary</span>
+                <h3 id="resultRoleTitle" class="text-lg font-bold text-slate-900 mt-0.5">Senior Frontend / Ops Contractor</h3>
+              </div>
+              <span id="riskBadge" class="px-3 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800 border border-amber-200">
+                MODERATE RISK
+              </span>
+            </div>
+
+            <div class="bg-white rounded-2xl border border-slate-200 p-4 print-shadow-none">
+              <div class="flex items-baseline justify-between">
+                <span class="text-sm font-medium text-slate-600">Misclassification Risk Score</span>
+                <span id="riskScoreText" class="text-3xl font-extrabold text-slate-900">50%</span>
+              </div>
+              <div class="w-full h-3 rounded-full bg-slate-200 overflow-hidden mt-3">
+                <div id="riskProgressBar" class="h-full bg-amber-500 transition-all duration-300" style="width: 50%"></div>
+              </div>
+              <p id="jurisdictionNote" class="mt-3 text-xs text-slate-600 leading-relaxed"></p>
+            </div>
+
+            <div class="bg-white rounded-2xl border border-slate-200 p-4 print-shadow-none">
+              <h4 class="text-sm font-bold text-slate-900 mb-2.5">Detected Risk Signals (<span id="flagCount">0</span>)</h4>
+              <ul id="redFlagsList" class="space-y-2 text-xs sm:text-sm text-slate-700"></ul>
+            </div>
+
+            <div id="lockedPreviewCard" class="bg-gradient-to-br from-indigo-50 to-white rounded-2xl border border-indigo-200 p-5 no-print">
+              <div>
+                <span class="inline-block px-2 py-0.5 rounded text-[11px] font-bold bg-indigo-600 text-white mb-1.5">FULL AUDIT LOCKED</span>
+                <h4 class="text-base font-bold text-slate-900">Unlock Full Audit Report & Remediation Guide</h4>
+                <p class="text-xs text-slate-600 mt-1">
+                  Get tailored action steps, audit documentation checklist, contract clauses (Pro $39), or multi-contractor checks (Team $79).
+                </p>
+              </div>
+
+              <div class="mt-4 flex flex-col sm:flex-row gap-2.5">
+                <button type="button" onclick="openCheckout('basic')" class="flex-1 px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-semibold transition">
+                  Unlock Basic ($19)
+                </button>
+                <button type="button" onclick="openCheckout('pro')" class="flex-1 px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-semibold transition">
+                  Get Pro Pack ($39)
+                </button>
+              </div>
+
+              <div class="mt-3 pt-3 border-t border-indigo-100 flex items-center justify-between text-xs text-slate-500">
+                <span>Need multi-worker checks?</span>
+                <button type="button" onclick="openCheckout('agency')" class="font-semibold text-indigo-600 hover:underline">
+                  Team / Agency Pack ($79) →
+                </button>
+              </div>
+            </div>
+
+            <div id="unlockedContent" class="hidden space-y-4">
+              <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <div class="text-xs font-bold uppercase tracking-wider text-emerald-800">
+                    Active Plan: <span id="activePlanName">Pro Compliance Pack ($39)</span>
+                  </div>
+                  <p class="text-xs text-emerald-700 mt-0.5">Full audit report and compliance guidance unlocked for this session.</p>
+                </div>
+                <button type="button" onclick="window.print()" class="no-print px-3.5 py-2 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold transition">
+                  Print / Save as PDF
+                </button>
+              </div>
+
+              <div class="bg-white rounded-2xl border border-slate-200 p-4 space-y-2.5 print-shadow-none">
+                <h4 class="text-sm font-bold text-slate-900">Actionable Remediation Steps</h4>
+                <ul id="remediationList" class="list-disc pl-5 space-y-1.5 text-xs sm:text-sm text-slate-700"></ul>
+              </div>
+
+              <div id="proClausesBox" class="hidden bg-white rounded-2xl border border-indigo-200 p-4 space-y-2.5 print-shadow-none">
+                <div class="flex items-center justify-between">
+                  <h4 class="text-sm font-bold text-indigo-950">Pro Pack: Suggested Contract & Scope Clauses</h4>
+                  <button type="button" id="copyClausesBtn" onclick="copyContractClauses()" class="no-print text-xs font-semibold text-indigo-600 hover:underline">
+                    Copy Clauses
+                  </button>
+                </div>
+                <pre id="contractClausesText" class="whitespace-pre-wrap text-xs bg-slate-50 border border-slate-200 rounded-xl p-3 text-slate-700 font-sans leading-relaxed"></pre>
+              </div>
+
+              <div id="agencyPackBox" class="hidden bg-white rounded-2xl border border-slate-300 p-4 space-y-3 print-shadow-none">
+                <h4 class="text-sm font-bold text-slate-900">Team / Agency Pack: Batch Log & Review Summary</h4>
+                <p class="text-xs text-slate-600">
+                  Your Team / Agency Pack enables unlimited assessments in this browser session and logs each completed check below for client/team handoff.
+                </p>
+                <div id="auditLogList" class="space-y-2 text-xs"></div>
+              </div>
+            </div>
+          </div>
+
+          <p class="text-[11px] text-slate-500 leading-relaxed border-t border-slate-200 pt-3">
+            <strong>Disclaimer:</strong> ContractorShield provides educational risk-scoring and compliance preparation tools, not formal legal advice. Consult qualified employment counsel for binding legal opinions.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="pricing" class="py-16 sm:py-20 max-w-6xl mx-auto px-4 sm:px-6 no-print">
+    <div class="text-center max-w-2xl mx-auto mb-12">
+      <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">Transparent Pricing</span>
+      <h2 class="mt-2 text-2xl sm:text-3xl font-extrabold text-slate-900">Choose the Compliance Pack You Need</h2>
+      <p class="mt-3 text-sm sm:text-base text-slate-600">One-time payments. Start with a single contractor check or equip your team with contract clauses and batch tracking.</p>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
+      <div class="bg-white rounded-2xl border border-slate-200 p-7 flex flex-col justify-between shadow-sm">
+        <div>
+          <div class="text-sm font-bold text-slate-500">Starter</div>
+          <h3 class="text-xl font-extrabold text-slate-900 mt-1">Basic Audit</h3>
+          <div class="mt-4 flex items-baseline gap-1">
+            <span class="text-4xl font-extrabold text-slate-900">$19</span>
+            <span class="text-xs font-medium text-slate-500">one-time</span>
+          </div>
+          <p class="mt-3 text-sm text-slate-600">Ideal for checking a single contractor relationship quickly.</p>
+          <ul class="mt-6 space-y-3 text-sm text-slate-700">
+            <li class="flex items-start gap-2"><span class="text-emerald-600 font-bold">✓</span><span>Full risk score breakdown & red-flag summary</span></li>
+            <li class="flex items-start gap-2"><span class="text-emerald-600 font-bold">✓</span><span>Jurisdiction-specific compliance notes (US/UK/EU)</span></li>
+            <li class="flex items-start gap-2"><span class="text-emerald-600 font-bold">✓</span><span>Printable / PDF-ready audit report</span></li>
+          </ul>
+        </div>
+        <button type="button" onclick="openCheckout('basic')" class="mt-8 w-full py-3 px-4 rounded-xl border border-slate-300 hover:border-indigo-600 hover:text-indigo-600 font-semibold text-sm text-slate-800 transition">
+          Select Basic Audit — $19
+        </button>
+      </div>
+
+      <div class="bg-white rounded-2xl border-2 border-indigo-600 p-7 flex flex-col justify-between shadow-lg relative">
+        <span class="absolute -top-3.5 left-1/2 -translate-x-1/2 px-3 py-0.5 rounded-full bg-indigo-600 text-white text-xs font-bold">
+          Most Popular
+        </span>
+        <div>
+          <div class="text-sm font-bold text-indigo-600">Recommended</div>
+          <h3 class="text-xl font-extrabold text-slate-900 mt-1">Pro Compliance Pack</h3>
+          <div class="mt-4 flex items-baseline gap-1">
+            <span class="text-4xl font-extrabold text-slate-900">$39</span>
+            <span class="text-xs font-medium text-slate-500">one-time</span>
+          </div>
+          <p class="mt-3 text-sm text-slate-600">Best for tightening engagement terms and reducing misclassification exposure.</p>
+          <ul class="mt-6 space-y-3 text-sm text-slate-700">
+            <li class="flex items-start gap-2"><span class="text-indigo-600 font-bold">✓</span><span>Everything in <strong>Basic Audit</strong></span></li>
+            <li class="flex items-start gap-2"><span class="text-indigo-600 font-bold">✓</span><span>Step-by-step risk reduction action checklist</span></li>
+            <li class="flex items-start gap-2"><span class="text-indigo-600 font-bold">✓</span><span>Customizable deliverable & autonomy contract clauses</span></li>
+            <li class="flex items-start gap-2"><span class="text-indigo-600 font-bold">✓</span><span>One-click copy & clean PDF export</span></li>
+          </ul>
+        </div>
+        <button type="button" onclick="openCheckout('pro')" class="mt-8 w-full py-3 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm shadow transition">
+          Select Pro Pack — $39
+        </button>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-slate-200 p-7 flex flex-col justify-between shadow-sm">
+        <div>
+          <div class="text-sm font-bold text-slate-500">Multi-Contractor</div>
+          <h3 class="text-xl font-extrabold text-slate-900 mt-1">Team / Agency Pack</h3>
+          <div class="mt-4 flex items-baseline gap-1">
+            <span class="text-4xl font-extrabold text-slate-900">$79</span>
+            <span class="text-xs font-medium text-slate-500">one-time</span>
+          </div>
+          <p class="mt-3 text-sm text-slate-600">Built for agencies, distributed teams, and operations managers reviewing multiple contractors.</p>
+          <ul class="mt-6 space-y-3 text-sm text-slate-700">
+            <li class="flex items-start gap-2"><span class="text-emerald-600 font-bold">✓</span><span>Everything in <strong>Pro Compliance Pack</strong></span></li>
+            <li class="flex items-start gap-2"><span class="text-emerald-600 font-bold">✓</span><span>Unlimited contractor risk checks in session</span></li>
+            <li class="flex items-start gap-2"><span class="text-emerald-600 font-bold">✓</span><span>Multi-contractor assessment log & review summary</span></li>
+            <li class="flex items-start gap-2"><span class="text-emerald-600 font-bold">✓</span><span>Priority team handoff & PDF documentation</span></li>
+          </ul>
+        </div>
+        <button type="button" onclick="openCheckout('agency')" class="mt-8 w-full py-3 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-semibold text-sm transition">
+          Select Team / Agency — $79
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" class="py-14 max-w-4xl mx-auto px-4 sm:px-6 no-print">
+    <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 text-center mb-8">Frequently Asked Questions</h2>
+    <div class="space-y-4">
+      <details class="bg-white rounded-2xl border border-slate-200 p-5" open>
+        <summary class="font-bold text-slate-900 cursor-pointer text-sm sm:text-base">
+          What is contractor misclassification and why does it matter?
+        </summary>
+        <p class="mt-2.5 text-sm text-slate-600 leading-relaxed">
+          Misclassification happens when a worker is engaged as an independent contractor or freelancer, but the actual day-to-day control, schedule, or integration resembles a regular employee. Authorities in the US, UK, and EU may assess back taxes, benefits, penalties, or reclassification orders.
+        </p>
+      </details>
+
+      <details class="bg-white rounded-2xl border border-slate-200 p-5">
+        <summary class="font-bold text-slate-900 cursor-pointer text-sm sm:text-base">
+          How do the US, UK, and EU rules differ in the checker?
+        </summary>
+        <p class="mt-2.5 text-sm text-slate-600 leading-relaxed">
+          Different regions emphasize different indicators—such as core business scope and independence under the US ABC test, supervision/direction/control and substitution under UK IR35, and subordination/economic dependency across EU jurisdictions.
+        </p>
+      </details>
+
+      <details class="bg-white rounded-2xl border border-slate-200 p-5">
+        <summary class="font-bold text-slate-900 cursor-pointer text-sm sm:text-base">
+          Is this legal advice?
+        </summary>
+        <p class="mt-2.5 text-sm text-slate-600 leading-relaxed">
+          No. This tool provides structured risk scoring, educational guidance, and starter compliance templates to help you prepare before engaging a qualified employment or tax attorney.
+        </p>
+      </details>
+    </div>
+  </section>
+
+  <footer class="bg-slate-900 text-slate-400 py-10 mt-10 no-print">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
+      <div>
+        <span class="font-bold text-white">ContractorShield</span> — Contractor Misclassification Risk Checker
+      </div>
+      <div>
+        Educational risk assessment only • Not legal or tax advice
+      </div>
+    </div>
+  </footer>
+
+  <div id="checkoutModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/70 p-4 no-print" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200 space-y-4">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <span id="modalTierTag" class="inline-block px-2.5 py-0.5 rounded-full text-xs font-bold bg-indigo-100 text-indigo-700">
+            PRO COMPLIANCE PACK
+          </span>
+          <h3 id="modalTitle" class="text-xl font-extrabold text-slate-900 mt-1.5">Unlock Pro Compliance Pack ($39)</h3>
+        </div>
+        <button type="button" onclick="closeCheckout()" aria-label="Close modal" class="text-slate-400 hover:text-slate-700 text-xl leading-none px-1">
+          &times;
+        </button>
+      </div>
+
+      <p id="modalDescription" class="text-sm text-slate-600 leading-relaxed"></p>
+
+      <div class="bg-slate-50 rounded-xl p-3.5 border border-slate-200 text-xs text-slate-600 space-y-1">
+        <div class="font-semibold text-slate-800">Payment Gateway Setup Note (For Site Owner):</div>
+        <div>
+          Replace <code class="bg-slate-200 px-1 py-0.5 rounded">CHECKOUT_URLS</code> in the script below with your live payment checkout URLs. Until then, "Unlock Now (Test / Demo)" lets you test the full unlocked report immediately.
+        </div>
+      </div>
+
+      <div class="flex flex-col gap-2.5 pt-1">
+        <a id="liveCheckoutLink" href="#" target="_blank" rel="noopener noreferrer" class="w-full text-center py-3 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm transition">
+          Proceed to Checkout
+        </a>
+        <button type="button" id="demoUnlockBtn" class="w-full py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm transition">
+          Unlock Now (Test / Preview Mode)
+        </button>
+        <button type="button" onclick="closeCheckout()" class="w-full py-2 px-4 rounded-xl text-xs font-semibold text-slate-500 hover:text-slate-800">
+          Cancel
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const CHECKOUT_URLS = {
+      basic: "",
+      pro: "",
+      agency: ""
+    };
+
+    const PLANS = {
+      basic: { key: "basic", name: "Basic Audit ($19)", priceLabel: "$19", rank: 1, tag: "BASIC AUDIT", desc: "Includes your full risk score breakdown, jurisdiction notes, and printable/PDF audit report." },
+      pro: { key: "pro", name: "Pro Compliance Pack ($39)", priceLabel: "$39", rank: 2, tag: "PRO COMPLIANCE PACK", desc: "Includes Basic Audit plus step-by-step remediation actions and customizable contractor contract clauses." },
+      agency: { key: "agency", name: "Team / Agency Pack ($79)", priceLabel: "$79", rank: 3, tag: "TEAM / AGENCY PACK", desc: "Includes Pro Compliance Pack plus unlimited checks in this session and a multi-contractor assessment log." }
+    };
+
+    const QUESTIONS = [
+      { id: "hours_control", question: "Does the client require fixed daily working hours or set shifts?", flag: "Fixed daily hours/shifts resemble employee scheduling control.", remediation: "Shift from set daily hours to milestone or outcome-based deadlines wherever operationally feasible.", weights: { US: 14, UK: 16, EU: 14 } },
+      { id: "exclusivity", question: "Is the contractor restricted from working for other clients or projects?", flag: "Exclusivity limits commercial independence and increases misclassification risk.", remediation: "Remove exclusivity clauses unless strictly tied to a narrow, time-bound confidentiality or conflict guard.", weights: { US: 13, UK: 11, EU: 15 } },
+      { id: "core_business", question: "Is the work part of the company's core day-to-day business rather than a distinct specialty/project?", flag: "Performing core ongoing operations is a major red flag under strict worker tests.", remediation: "Define a clear project scope, deliverable boundary, or specialized advisory statement of work.", weights: { US: 18, UK: 10, EU: 12 } },
+      { id: "supervision", question: "Does a manager closely direct how tasks are executed step-by-step?", flag: "Close day-to-day supervision indicates employee-like direction and control.", remediation: "Agree on acceptance criteria and deliverables upfront rather than micromanaging daily execution methods.", weights: { US: 14, UK: 18, EU: 16 } },
+      { id: "tools_equipment", question: "Does the client supply primary laptops, software seats, or physical equipment for free?", flag: "Client-provided tools/equipment reduce evidence of an independent business investment.", remediation: "Document where the contractor uses their own equipment/tools or charge clear pass-through expenses if required.", weights: { US: 8, UK: 9, EU: 8 } },
+      { id: "payment_cadence", question: "Is pay issued on a recurring salary/hourly payroll schedule without client invoices?", flag: "Payroll-style recurring pay without project invoicing looks like employment wages.", remediation: "Use milestone or periodic contractor invoices tied to completed work or agreed retainer deliverables.", weights: { US: 12, UK: 12, EU: 11 } },
+      { id: "no_substitution", question: "Is the contractor barred from sending a qualified substitute or using their own helper?", flag: "Personal-only service with no right of substitution can weigh toward employment status.", remediation: "Clarify whether qualified substitution/delegation is permitted subject to reasonable vetting and security rules.", weights: { US: 8, UK: 15, EU: 10 } },
+      { id: "long_tenure", question: "Has this single-client arrangement lasted over 12 months on an open-ended basis?", flag: "Open-ended, long-term single-client tenure strengthens economic dependency arguments.", remediation: "Set explicit statement-of-work start/end dates or review terms periodically as project scopes evolve.", weights: { US: 14, UK: 8, EU: 14 } }
+    ];
+
+    const JURISDICTION_NOTES = {
+      US: "US Standard: Evaluates control, economic reality, and strict ABC-style factors (whether work is outside usual business course and part of an independently established trade).",
+      UK: "UK IR35 Standard: Focuses heavily on Control, Substitution (Right of Substitution), and Mutuality of Obligation across off-payroll working assessments.",
+      EU: "EU Standard: Looks at subordination, integration into the organization, schedule/workplace autonomy, and economic dependency across member-state rules."
+    };
+
+    const state = { unlockedPlanKey: null, checksCount: 0, auditHistory: [], pendingPlanKey: "pro" };
+
+    function renderQuestions() {
+      const container = document.getElementById("questionsContainer");
+      container.innerHTML = QUESTIONS.map((q, idx) => `
+        <div class="rounded-2xl border border-slate-200 bg-slate-50/60 p-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <label for="q_${q.id}" class="text-sm font-semibold text-slate-800 leading-snug">
+              ${idx + 1}. ${q.question}
+            </label>
+            <select id="q_${q.id}" data-qid="${q.id}" class="question-select rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500 shrink-0">
+              <option value="no">No (Lower Risk)</option>
+              <option value="partial">Sometimes / Partial</option>
+              <option value="yes">Yes (Higher Risk)</option>
+            </select>
+          </div>
+        </div>
+      `).join("");
+
+      document.querySelectorAll(".question-select").forEach(sel => {
+        sel.addEventListener("change", () => evaluateAudit(false));
+      });
+    }
+
+    function evaluateAudit(recordCheck = false) {
+      const role = (document.getElementById("roleTitle").value || "Contractor Engagement").trim();
+      const jur = document.getElementById("jurisdiction").value;
+
+      let rawWeighted = 0;
+      let maxWeighted = 0;
+      const triggeredFlags = [];
+      const remediationSteps = [];
+
+      QUESTIONS.forEach(q => {
+        const val = document.getElementById(`q_${q.id}`).value;
+        const w = q.weights[jur] || 10;
+        maxWeighted += w;
+
+        let factor = 0;
+        if (val === "yes") factor = 1;
+        else if (val === "partial") factor = 0.5;
+
+        rawWeighted += w * factor;
+
+        if (factor > 0) {
+          triggeredFlags.push({ text: q.flag, level: factor === 1 ? "High" : "Partial" });
+          remediationSteps.push(q.remediation);
+        }
+      });
+
+      const score = maxWeighted > 0 ? Math.min(100, Math.round((rawWeighted / maxWeighted) * 100)) : 0;
+
+      let riskLabel = "LOW RISK";
+      let badgeClass = "bg-emerald-100 text-emerald-800 border-emerald-200";
+      let barClass = "bg-emerald-500";
+
+      if (score >= 60) {
+        riskLabel = "HIGH RISK";
+        badgeClass = "bg-rose-100 text-rose-800 border-rose-200";
+        barClass = "bg-rose-600";
+      } else if (score >= 30) {
+        riskLabel = "MODERATE RISK";
+        badgeClass = "bg-amber-100 text-amber-800 border-amber-200";
+        barClass = "bg-amber-500";
+      }
+
+      document.getElementById("resultRoleTitle").textContent = role;
+      document.getElementById("riskScoreText").textContent = `${score}%`;
+      document.getElementById("riskProgressBar").style.width = `${score}%`;
+      document.getElementById("riskProgressBar").className = `h-full transition-all duration-300 ${barClass}`;
+      document.getElementById("jurisdictionNote").textContent = JURISDICTION_NOTES[jur];
+
+      const badge = document.getElementById("riskBadge");
+      badge.textContent = riskLabel;
+      badge.className = `px-3 py-1 rounded-full text-xs font-bold border ${badgeClass}`;
+
+      document.getElementById("flagCount").textContent = triggeredFlags.length;
+      const flagsList = document.getElementById("redFlagsList");
+
+      if (triggeredFlags.length === 0) {
+        flagsList.innerHTML = `<li class="text-emerald-700 font-medium">No major misclassification red flags selected in current answers.</li>`;
+      } else {
+        flagsList.innerHTML = triggeredFlags.map(f => `
+          <li class="flex items-start gap-2">
+            <span class="mt-0.5 inline-block px-1.5 py-0.5 rounded text-[10px] font-bold ${f.level === 'High' ? 'bg-rose-100 text-rose-700' : 'bg-amber-100 text-amber-700'}">${f.level}</span>
+            <span>${f.text}</span>
+          </li>
+        `).join("");
+      }
+
+      const remList = document.getElementById("remediationList");
+      if (remediationSteps.length === 0) {
+        remList.innerHTML = `<li>Maintain written statements of work, clear deliverables, and independent invoicing records.</li>`;
+      } else {
+        remList.innerHTML = remediationSteps.map(step => `<li>${step}</li>`).join("");
+      }
+
+      updateContractClauses(role, jur);
+
+      if (recordCheck) {
+        state.checksCount += 1;
+        document.getElementById("checksCountLabel").textContent = state.checksCount;
+        document.getElementById("sessionBadge").classList.remove("hidden");
+        document.getElementById("sessionBadge").classList.add("inline-flex");
+
+        state.auditHistory.unshift({
+          role,
+          jur,
+          score,
+          riskLabel,
+          time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
+        });
+        renderAuditHistory();
+      }
+    }
+
+    function updateContractClauses(role, jur) {
+      const clauses = [
+        `1. INDEPENDENT RELATIONSHIP (${jur} Context): Contractor acts as an independent business entity engaged for "${role}" deliverables and is not an employee, partner, or legal agent of the Client.`,
+        `2. OUTCOME & SCHEDULE AUTONOMY: Contractor controls the methods, sequence, and working schedule used to complete agreed milestones, subject only to project deadlines, quality standards, and security requirements.`,
+        `3. NON-EXCLUSIVITY & TOOLS: Contractor remains free to serve other clients (absent explicit conflict of interest) and uses independent tools/resources unless otherwise documented.`
+      ].join("
+
+");
+
+      document.getElementById("contractClausesText").textContent = clauses;
+    }
+
+    function renderAuditHistory() {
+      const logContainer = document.getElementById("auditLogList");
+      if (!logContainer) return;
+
+      if (state.auditHistory.length === 0) {
+        logContainer.innerHTML = `<div class="text-slate-500">No logged checks yet. Click "Calculate & Save Audit" to add entries.</div>`;
+        return;
+      }
+
+      logContainer.innerHTML = state.auditHistory.map(item => `
+        <div class="flex items-center justify-between rounded-lg bg-slate-50 border border-slate-200 px-3 py-2">
+          <div>
+            <span class="font-bold text-slate-800">${escapeHtml(item.role)}</span>
+            <span class="text-slate-500">(${item.jur} • ${item.time})</span>
+          </div>
+          <span class="font-bold text-slate-900">${item.score}% — ${item.riskLabel}</span>
+        </div>
+      `).join("");
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function openCheckout(planKey) {
+      const plan = PLANS[planKey] || PLANS.pro;
+      state.pendingPlanKey = plan.key;
+
+      document.getElementById("modalTierTag").textContent = plan.tag;
+      document.getElementById("modalTitle").textContent = `Unlock ${plan.name}`;
+      document.getElementById("modalDescription").textContent = plan.desc;
+
+      const liveLink = document.getElementById("liveCheckoutLink");
+      const configuredUrl = (CHECKOUT_URLS[plan.key] || "").trim();
+
+      if (configuredUrl) {
+        liveLink.href = configuredUrl;
+        liveLink.classList.remove("opacity-50", "pointer-events-none");
+        liveLink.textContent = `Pay ${plan.priceLabel} via Checkout`;
+      } else {
+        liveLink.href = "#pricing";
+        liveLink.classList.add("opacity-50", "pointer-events-none");
+        liveLink.textContent = "Checkout URL Not Configured Yet";
+      }
+
+      const modal = document.getElementById("checkoutModal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function closeCheckout() {
+      const modal = document.getElementById("checkoutModal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    function applyUnlockedPlan(planKey) {
+      const plan = PLANS[planKey] || PLANS.basic;
+      const currentRank = state.unlockedPlanKey ? PLANS[state.unlockedPlanKey].rank : 0;
+      if (plan.rank >= currentRank) {
+        state.unlockedPlanKey = plan.key;
+      }
+
+      const activePlan = PLANS[state.unlockedPlanKey];
+      document.getElementById("lockedPreviewCard").classList.add("hidden");
+      document.getElementById("unlockedContent").classList.remove("hidden");
+      document.getElementById("activePlanName").textContent = activePlan.name;
+
+      const proBox = document.getElementById("proClausesBox");
+      const agencyBox = document.getElementById("agencyPackBox");
+
+      proBox.classList.toggle("hidden", activePlan.rank < 2);
+      agencyBox.classList.toggle("hidden", activePlan.rank < 3);
+
+      if (activePlan.rank >= 3) {
+        renderAuditHistory();
+      }
+
+      closeCheckout();
+    }
+
+    function copyContractClauses() {
+      const text = document.getElementById("contractClausesText").textContent;
+      const btn = document.getElementById("copyClausesBtn");
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => {
+          btn.textContent = "Copied!";
+          setTimeout(() => { btn.textContent = "Copy Clauses"; }, 1800);
+        }).catch(() => {});
+      }
+    }
+
+    document.getElementById("auditForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      evaluateAudit(true);
+    });
+
+    document.getElementById("jurisdiction").addEventListener("change", () => evaluateAudit(false));
+    document.getElementById("roleTitle").addEventListener("input", () => evaluateAudit(false));
+
+    document.getElementById("presetHighRiskBtn").addEventListener("click", function () {
+      document.getElementById("roleTitle").value = "Dedicated Full-Time Operations Specialist";
+      QUESTIONS.forEach((q, i) => {
+        document.getElementById(`q_${q.id}`).value = i < 6 ? "yes" : "partial";
+      });
+      evaluateAudit(true);
+    });
+
+    document.getElementById("resetFormBtn").addEventListener("click", function () {
+      document.getElementById("roleTitle").value = "Senior Frontend / Ops Contractor";
+      document.getElementById("jurisdiction").value = "US";
+      QUESTIONS.forEach(q => {
+        document.getElementById(`q_${q.id}`).value = "no";
+      });
+      evaluateAudit(false);
+    });
+
+    document.getElementById("demoUnlockBtn").addEventListener("click", function () {
+      applyUnlockedPlan(state.pendingPlanKey);
+    });
+
+    document.getElementById("checkoutModal").addEventListener("click", function (e) {
+      if (e.target === this) closeCheckout();
+    });
+
+    renderQuestions();
+    evaluateAudit(false);
+  </script>
+</body>
+</html>
